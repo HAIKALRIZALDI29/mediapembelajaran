@@ -1,0 +1,122 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Misi 4: Pecahkan Persoalan – Misi Penjaga Tumpukan</title><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/shell.css"></head><body>
+<div id="content">
+<div class="steps" id="steps" aria-hidden="true"></div>
+<section class="stp"><div class="hero"><span class="tag">Tugas terakhir dari Studio Aplikasi</span><h2>Saatnya Memperbaiki Undo!</h2><p>Kamu sudah bisa membaca kode stack. Sekarang gunakan stack untuk tiga persoalan nyata: <b>membalik kata</b>, <b>memeriksa pasangan kurung</b>, dan <b>memperbaiki tombol Undo</b> yang salah.</p></div>
+<div class="card"><b>Setelah misi ini, kamu dapat:</b><ol><li>menerapkan push dan pop untuk membalik urutan data;</li><li>memeriksa keseimbangan kurung dengan stack;</li><li>menjelaskan dan memperbaiki bug Undo yang keliru memakai cara kerja queue.</li></ol><small class="n">Perkiraan waktu ±20 menit. Boleh diulang tanpa pengurangan poin.</small></div>
+<div class="card" id="pv" style="display:none;border-left:5px solid #F59A23"><b>Mode pratinjau.</b> Misi 3 belum selesai di Peta Misi. Kamu boleh mencoba, tetapi Misi 4 baru dinyatakan selesai setelah Misi 3 selesai.</div>
+<button class="btn y" data-go="1">Mulai Misi →</button></section>
+<section class="stp"><div class="card"><div class="tabs" role="tablist" id="tb"><button role="tab">1. Balik Kata</button><button role="tab">2. Cek Kurung</button><button role="tab">3. Perbaiki Undo</button></div>
+<div class="tp" id="p1"><div class="grid c2"><div><h3>Membalik kata</h3><p>Semua huruf di-PUSH, lalu di-POP satu per satu. Karena LIFO, urutannya menjadi terbalik.</p><label for="w"><b>Kata (maks. 12 huruf)</b></label><input type="text" id="w" maxlength="12" value="STACK" autocomplete="off"><div class="tape" id="w1" aria-hidden="true"></div>
+<div class="row" id="r1"><button class="btn b" id="b1s">Langkah</button><button class="btn" id="b1a">Jalankan semua</button><button class="btn" id="b1r">Ulang</button></div>
+<p style="margin:10px 0 4px"><b>Hasil:</b> <span id="o1" class="res">–</span></p><div class="msg" id="m1" role="status" aria-live="polite"></div></div>
+<div><h3>Isi stack</h3><div class="stk" id="s1"></div><pre class="code" style="margin-top:12px">def balik(kata):
+    stack = []
+    for huruf in kata:
+        stack.append(huruf)    # PUSH
+    hasil = ""
+    while len(stack) > 0:
+        hasil += stack.pop()   # POP
+    return hasil
+
+print(balik("STACK"))   # KCATS</pre></div></div></div>
+<div class="tp" id="p2"><div class="grid c2"><div><h3>Memeriksa pasangan kurung</h3><p>Kurung buka di-PUSH. Saat bertemu kurung tutup, POP dan cocokkan. Ekspresi seimbang bila semuanya cocok dan stack kosong di akhir.</p><label for="ex"><b>Ekspresi (maks. 24 karakter)</b></label><input type="text" id="ex" maxlength="24" value="(a+[b*c])" autocomplete="off">
+<div class="row" style="margin:8px 0" id="pre"><button class="btn" data-ex="(a+[b*c])">(a+[b*c])</button><button class="btn" data-ex="{[()]}">{[()]}</button><button class="btn" data-ex="([)]">([)]</button><button class="btn" data-ex="((a+b)">((a+b)</button></div>
+<div class="tape" id="e2" aria-hidden="true"></div><div class="row" id="r2"><button class="btn b" id="b2s">Langkah</button><button class="btn" id="b2a">Jalankan semua</button><button class="btn" id="b2r">Ulang</button></div><div class="msg" id="m2" role="status" aria-live="polite" style="margin-top:10px"></div></div>
+<div><h3>Isi stack</h3><div class="stk" id="s2"></div><pre class="code" style="margin-top:12px">def seimbang(teks):
+    pasangan = {")": "(", "]": "[", "}": "{"}
+    stack = []
+    for c in teks:
+        if c in "([{":
+            stack.append(c)            # PUSH
+        elif c in ")]}":
+            if len(stack) == 0:
+                return False           # underflow
+            if stack.pop() != pasangan[c]:
+                return False           # tidak cocok
+    return len(stack) == 0
+
+print(seimbang("(a+[b*c])"))   # True
+print(seimbang("([)]"))        # False</pre></div></div></div>
+<div class="tp" id="p3"><div class="grid c2"><div><h3>Memperbaiki tombol Undo</h3><p>Setiap kata yang diketik di-PUSH ke <code>riwayat</code>. Bandingkan hasil Undo dengan kode lama dan kode perbaikan.</p>
+<fieldset style="border:1px solid var(--line);border-radius:14px;padding:6px 14px;margin:0 0 10px"><legend><b>Kode Undo yang dipakai</b></legend><label style="display:flex;gap:8px;min-height:44px;align-items:center"><input type="radio" name="md" value="bug" checked> Kode lama: <code>riwayat.pop(0)</code></label><label style="display:flex;gap:8px;min-height:44px;align-items:center"><input type="radio" name="md" value="fix"> Kode perbaikan: <code>riwayat.pop()</code></label></fieldset>
+<div class="row"><input type="text" id="kt" class="s" style="width:170px" maxlength="12" placeholder="satu kata" autocomplete="off" aria-label="Kata yang diketik"><button class="btn b" id="b3k">Ketik</button><button class="btn" id="b3u">Undo (Ctrl+Z)</button></div>
+<div class="row" style="margin-top:8px"><button class="btn" id="b3c">Isi contoh</button><button class="btn" id="b3r">Kosongkan</button></div>
+<b style="display:block;margin-top:10px">Dokumen</b><div class="doc" id="doc" aria-live="polite"></div><div class="msg" id="m3" role="status" aria-live="polite"></div></div>
+<div><h3>Riwayat (stack, maks. 8)</h3><div class="stk" id="s3"></div><pre class="code" style="margin-top:12px">riwayat = []
+
+def ketik(kata):
+    riwayat.append(kata)          # PUSH tindakan
+
+def undo():
+    if len(riwayat) == 0:
+        print("Tidak ada yang bisa dibatalkan")
+        return
+    # BUG lama: riwayat.pop(0) -> batalkan tindakan PALING AWAL
+    batal = riwayat.pop()          # PERBAIKAN: ambil TOP
+    print("Dibatalkan:", batal)</pre></div></div></div></div>
+<div class="card"><b>Misi kecil (tercentang otomatis)</b><ul id="chk" style="list-style:none;padding:0;margin:6px 0"><li data-k="rev"></li><li data-k="kurung"></li><li data-k="undo"></li></ul></div>
+<div class="row"><button class="btn" data-go="0">Sebelumnya</button><button class="btn y" data-go="2">Lanjut ke tantangan →</button></div></section>
+<section class="stp"><h2>Tantangan Misi 4</h2><p>Jawab minimal 3 dari 4 soal dengan benar. Ketiga persoalan boleh dicoba lagi kapan saja.</p><div id="qz"></div>
+<div class="card" style="margin-top:14px"><label for="ref"><b>Refleksi:</b> jelaskan dengan kata-katamu sendiri mengapa <code>riwayat.pop(0)</code> membuat Undo membatalkan tindakan yang salah.</label><textarea id="ref" rows="3" placeholder="Jawaban ini tidak dinilai otomatis dan dibahas bersama guru."></textarea></div>
+<div class="row" style="margin-top:12px"><button class="btn" data-go="1">Kembali ke persoalan</button></div></section>
+<section class="stp" id="lc"></section>
+</div>
+<script src="js/shell.js"></script>
+<script>
+Shell.init({page:"peta",title:"Misi 4: Pecahkan Persoalan",sub:"Gunakan stack untuk membalik kata, mengecek kurung, dan memperbaiki Undo"});
+const $=Shell.$,go=Shell.steps(),S=Shell.S,esc=Shell.esc;Shell.tabs($("#tb").parentNode);
+if(!S.done.includes(3))$("#pv").style.display="block";
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const fl={rev:0,ok:0,bad:0,ubug:0,ufix:0},CL={rev:"Balik satu kata sampai selesai",kurung:"Uji satu ekspresi seimbang dan satu yang tidak seimbang",undo:"Coba Undo dengan kode lama dan kode perbaikan"};
+function chk(){const d={rev:fl.rev,kurung:fl.ok&&fl.bad,undo:fl.ubug&&fl.ufix};document.querySelectorAll("#chk li").forEach(li=>{const k=li.dataset.k;li.textContent=(d[k]?"✔ ":"○ ")+CL[k];li.style.color=d[k]?"var(--ok)":""})}
+function slots(el,arr,cap){el.innerHTML="";const n=Math.max(cap||0,arr.length,1);for(let i=0;i<n;i++){const d=document.createElement("div"),v=arr[i];d.className="sl"+(v!==undefined?" f":"")+(v!==undefined&&i===arr.length-1?" t":"");d.textContent=v!==undefined?(v===" "?"␣":v):"kosong";el.appendChild(d)}}
+function msg(id,t,c){const m=$(id);m.textContent=t;m.className="msg "+(c||"")}
+const btns=id=>[...$(id).querySelectorAll("button")];
+function runAll(o,step,isDone,row){if(isDone())return step();if(RM){let g=0;while(!isDone()&&g++<200)step();return}
+ btns(row).forEach(b=>b.disabled=true);o.t=setInterval(()=>{if(isDone()){clearInterval(o.t);btns(row).forEach(b=>b.disabled=false);return}step()},380)}
+function stop(o,row){clearInterval(o.t);btns(row).forEach(b=>b.disabled=false)}
+/* 1. Balik kata */
+const R={};
+function rReset(){stop(R,"#r1");R.w=$("#w").value.slice(0,12);R.i=0;R.st=[];R.out="";R.ph=R.w.trim()?"push":"done";drawR();msg("#m1",R.w.trim()?"Tekan Langkah: setiap huruf akan di-PUSH lebih dulu.":"Tulis kata dulu.")}
+function drawR(){slots($("#s1"),R.st,0);$("#o1").textContent=R.out||"–";$("#w1").innerHTML=[...R.w].map((c,i)=>`<span class="${i<R.i?"used":i===R.i&&R.ph==="push"?"cur":""}">${esc(c===" "?"␣":c)}</span>`).join("")}
+function rStep(){
+ if(R.ph==="push"){const c=R.w[R.i++];R.st.push(c);if(R.i===R.w.length)R.ph="pop";msg("#m1","PUSH '"+c+"' → masuk ke TOP."+(R.ph==="pop"?" Semua huruf sudah masuk; sekarang POP satu per satu.":""),"ok")}
+ else if(R.ph==="pop"){const c=R.st.pop();R.out+=c;msg("#m1","POP '"+c+"' → ditambahkan ke hasil.","ok");if(!R.st.length){R.ph="done";fl.rev=1;chk();msg("#m1","Selesai! \""+R.w+"\" dibalik menjadi \""+R.out+"\". Huruf terakhir keluar pertama (LIFO).","ok")}}
+ else msg("#m1","Proses sudah selesai. Tekan Ulang atau ganti kata.");drawR()}
+$("#b1s").onclick=rStep;$("#b1a").onclick=()=>runAll(R,rStep,()=>R.ph==="done","#r1");$("#b1r").onclick=rReset;$("#w").oninput=rReset;rReset();
+/* 2. Cek kurung */
+const K={},PAIR={")":"(","]":"[","}":"{"};
+function kReset(){stop(K,"#r2");K.e=$("#ex").value.slice(0,24);K.i=0;K.st=[];K.res=null;drawK();msg("#m2",K.e?"Tekan Langkah untuk membaca karakter satu per satu.":"Tulis ekspresi dulu.")}
+function drawK(){slots($("#s2"),K.st,0);$("#e2").innerHTML=[...K.e].map((c,i)=>`<span class="${i<K.i?"used":i===K.i&&K.res===null?"cur":""}">${esc(c===" "?"␣":c)}</span>`).join("")}
+function kEnd(ok,t){K.res=ok;fl[ok?"ok":"bad"]=1;chk();msg("#m2",(ok?"SEIMBANG ✔ ":"TIDAK SEIMBANG ✘ ")+t,ok?"ok":"bad")}
+function kStep(){
+ if(K.res!==null){msg("#m2","Pemeriksaan sudah selesai. Tekan Ulang atau pilih ekspresi lain.");return}
+ if(K.i>=K.e.length){K.st.length?kEnd(false,"Teks habis, tetapi kurung buka "+K.st.join(" ")+" masih tersisa di stack."):kEnd(true,"Teks habis dan stack kosong: setiap kurung punya pasangan.");drawK();return}
+ const c=K.e[K.i++];
+ if("([{".includes(c)){K.st.push(c);msg("#m2","'"+c+"' adalah kurung buka → PUSH.","ok")}
+ else if(")]}".includes(c)){if(!K.st.length)kEnd(false,"'"+c+"' muncul saat stack kosong (underflow), jadi tidak punya pasangan.");else{const t=K.st.pop();t===PAIR[c]?msg("#m2","'"+c+"' adalah kurung tutup → POP '"+t+"'. Cocok!","ok"):kEnd(false,"'"+c+"' adalah kurung tutup → POP '"+t+"'. Tidak cocok!")}}
+ else msg("#m2","'"+c+"' bukan kurung, dilewati.");drawK()}
+$("#b2s").onclick=kStep;$("#b2a").onclick=()=>runAll(K,kStep,()=>K.res!==null,"#r2");$("#b2r").onclick=kReset;$("#ex").oninput=kReset;
+document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{$("#ex").value=b.dataset.ex;kReset()});kReset();
+/* 3. Undo */
+const U={h:[],cap:8};
+function drawU(){slots($("#s3"),U.h,U.cap);$("#doc").textContent=U.h.length?U.h.join(" "):"(dokumen kosong)"}
+function ketik(){const v=$("#kt").value.trim().slice(0,12);if(!v){msg("#m3","Tulis satu kata dulu.","bad");return}
+ if(U.h.length>=U.cap){msg("#m3","Riwayat penuh (maks. "+U.cap+"): overflow. Lakukan Undo dulu.","bad");return}
+ U.h.push(v);$("#kt").value="";msg("#m3","Tindakan \"ketik "+v+"\" di-PUSH ke riwayat.","ok");drawU()}
+function undo(){const bug=document.querySelector("input[name=md]:checked").value==="bug";
+ if(!U.h.length){msg("#m3","Riwayat kosong (underflow): tidak ada yang bisa dibatalkan.","bad");return}
+ if(bug){const last=U.h[U.h.length-1],x=U.h.shift();fl.ubug=1;msg("#m3",U.h.length?"Kode lama riwayat.pop(0) membatalkan \""+x+"\", yaitu tindakan PALING AWAL, padahal yang terakhir diketik \""+last+"\". Ini cara kerja queue (FIFO), dan di sinilah bug-nya!":"Kode lama membatalkan \""+x+"\". Karena hanya ada satu kata, bug-nya belum terlihat. Coba dengan beberapa kata.","bad")}
+ else{const x=U.h.pop();fl.ufix=1;msg("#m3","Kode perbaikan riwayat.pop() membatalkan \""+x+"\", yaitu tindakan terakhir (TOP). Sesuai LIFO ✔","ok")}chk();drawU()}
+$("#b3k").onclick=ketik;$("#b3u").onclick=undo;$("#kt").onkeydown=e=>{if(e.key==="Enter")ketik()};
+$("#b3c").onclick=()=>{U.h=["Saya","suka","belajar","Stack"];msg("#m3","Contoh dimuat: 4 kata diketik berurutan. Sekarang tekan Undo.");drawU()};
+$("#b3r").onclick=()=>{U.h=[];msg("#m3","Dokumen dan riwayat dikosongkan.");drawU()};
+document.querySelectorAll("input[name=md]").forEach(r=>r.onchange=()=>msg("#m3",r.value==="bug"?"Mode kode lama: Undo mengambil elemen paling bawah (pop(0)).":"Mode kode perbaikan: Undo mengambil TOP (pop())."));
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&$("#p3").offsetParent!==null){e.preventDefault();undo()}});
+msg("#m3","Ketik beberapa kata atau tekan Isi contoh, lalu tekan Undo.");drawU();chk();
+const Q=[{t:"Kata \"KODE\" dibalik dengan stack. Huruf yang pertama di-POP adalah ...",o:["K","O","D","E"],a:3,h:"Huruf mana yang terakhir di-PUSH?",e:"E masuk terakhir sehingga berada di TOP; hasil akhirnya EDOK."},
+{t:"Ekspresi mana yang kurungnya seimbang?",o:["( [ ) ]","( ( )","{ [ ( ) ] }","] ("],a:2,h:"Setiap kurung tutup harus cocok dengan TOP, dan stack harus kosong di akhir.",e:"Pada { [ ( ) ] }, setiap kurung tutup cocok dengan TOP dan stack kosong di akhir."},
+{t:"Saat memeriksa <code>(]</code>, apa yang terjadi ketika program membaca <code>]</code>?",o:["POP menghasilkan '(' yang tidak cocok dengan ']', jadi tidak seimbang","']' di-PUSH ke stack","Terjadi overflow","Ekspresi dinyatakan seimbang"],a:0,h:"Kurung tutup selalu memicu POP lalu dicocokkan.",e:"TOP-nya '(' sedangkan pasangan ']' adalah '[', jadi ekspresi tidak seimbang."},
+{t:"Pengguna mengetik \"Halo\", \"apa\", \"kabar\", lalu menekan Undo sekali dengan kode perbaikan <code>riwayat.pop()</code>. Teks menjadi ...",o:["apa kabar","Halo apa","Halo","Halo apa kabar"],a:1,h:"Undo membatalkan tindakan paling akhir.",e:"\"kabar\" berada di TOP sehingga dibatalkan. Dengan kode lama pop(0), yang hilang justru \"Halo\"."}];
+Shell.quiz($("#qz"),4,Q,ok=>{Shell.badge($("#lc"),{name:"Lencana Pemecah Masalah",ic:"🧩",text:"Kamu sudah memakai stack untuk membalik data, memeriksa kurung, dan memperbaiki bug Undo.",note:ok?"Tantangan Akhir kini terbuka. Raih nilai minimal 70 untuk mendapatkan sertifikat.":"Lencana tersimpan sebagai pratinjau. Selesaikan Misi 3 agar Misi 4 tercatat selesai.",btn:ok?[["beranda.html#peta","Kembali ke Peta Misi"],["final.html","Ke Tantangan Akhir","y"]]:[["beranda.html#peta","Kembali ke Peta Misi","y"]],again:true});$("#again").onclick=()=>go(0);go(3)});
+</script></body></html>

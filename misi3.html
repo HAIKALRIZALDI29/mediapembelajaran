@@ -1,0 +1,104 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Misi 3: Telusuri Kode Python – Misi Penjaga Tumpukan</title><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/shell.css"></head><body>
+<div id="content">
+<div class="steps" id="steps" aria-hidden="true"></div>
+<section class="stp"><div class="hero"><span class="tag">Kiriman dari Studio Aplikasi</span><h2>Baca Kodenya Sebelum Memperbaiki</h2><p>Programmer Studio Aplikasi menulis stack dengan Python. Sebelum memperbaiki bug Undo, telusuri kode mereka <b>baris per baris</b>, lalu tebak hasilnya sebelum baris itu dijalankan.</p></div>
+<div class="card"><b>Setelah misi ini, kamu dapat:</b><ol><li>memetakan operasi stack ke perintah Python;</li><li>menelusuri isi list dan output program baris demi baris;</li><li>menjelaskan cara program mencegah overflow dan underflow.</li></ol><small class="n">Perkiraan waktu ±15 menit. Boleh diulang tanpa pengurangan poin.</small></div>
+<div class="card" id="pv" style="display:none;border-left:5px solid #F59A23"><b>Mode pratinjau.</b> Misi 2 belum selesai di Peta Misi. Kamu boleh mencoba, tetapi Misi 3 baru dinyatakan selesai setelah Misi 2 selesai.</div>
+<button class="btn y" data-go="1">Mulai Misi →</button></section>
+<section class="stp">
+<div class="card"><h3>Operasi stack dalam Python</h3><div class="table-scroll"><table class="t"><tr><th>Operasi</th><th>Python (list bernama stack)</th><th>Arti</th></tr>
+<tr><td>PUSH</td><td><code>stack.append(x)</code></td><td>menambah x di TOP</td></tr>
+<tr><td>POP</td><td><code>stack.pop()</code></td><td>mengambil sekaligus menghapus TOP</td></tr>
+<tr><td>PEEK</td><td><code>stack[-1]</code></td><td>melihat TOP tanpa menghapus</td></tr>
+<tr><td>isEmpty</td><td><code>len(stack) == 0</code></td><td>apakah stack kosong</td></tr>
+<tr><td>isFull</td><td><code>len(stack) == kapasitas</code></td><td>apakah stack penuh</td></tr></table></div></div>
+<div class="card"><div class="tabs" role="tablist" id="tb"><button role="tab">Program A: list sebagai stack</button><button role="tab">Program B: kelas Stack berkapasitas</button></div><div class="tp" id="pa"></div><div class="tp" id="pb"></div></div>
+<div class="card"><b>Misi kecil (tercentang otomatis)</b><ul id="chk" style="list-style:none;padding:0;margin:6px 0"><li data-k="a"></li><li data-k="b"></li><li data-k="p"></li></ul></div>
+<div class="row"><button class="btn" data-go="0">Sebelumnya</button><button class="btn y" data-go="2">Lanjut ke tantangan →</button></div></section>
+<section class="stp"><h2>Tantangan Misi 3</h2><p>Jawab minimal 3 dari 4 soal dengan benar. Penelusur kode boleh dipakai kapan saja.</p><div id="qz"></div>
+<div class="card" style="margin-top:14px"><label for="ref"><b>Refleksi:</b> mengapa Program B memeriksa <code>is_empty()</code> sebelum memanggil <code>pop()</code>?</label><textarea id="ref" rows="3" placeholder="Jawaban ini tidak dinilai otomatis dan dibahas bersama guru."></textarea></div>
+<div class="row" style="margin-top:12px"><button class="btn" data-go="1">Kembali ke penelusur</button></div></section>
+<section class="stp" id="lc"></section>
+</div>
+<script src="js/shell.js"></script>
+<script>
+Shell.init({page:"peta",title:"Misi 3: Telusuri Kode Python",sub:"Jalankan kode baris per baris dan amati isi list"});
+const $=Shell.$,go=Shell.steps(),S=Shell.S,esc=Shell.esc;
+if(!S.done.includes(2))$("#pv").style.display="block";
+const fl={a:0,b:0},CL={a:"Telusuri Program A sampai baris terakhir",b:"Telusuri Program B sampai baris terakhir",p:"Tebak hasil dengan benar minimal 3 kali"};let predOk=0;
+function chk(){const d={a:fl.a,b:fl.b,p:predOk>=3};document.querySelectorAll("#chk li").forEach(li=>{const k=li.dataset.k;li.textContent=(d[k]?"✔ ":"○ ")+CL[k]+(k==="p"?" ("+Math.min(predOk,3)+"/3)":"");li.style.color=d[k]?"var(--ok)":""})}
+const repr=a=>"["+a.map(x=>typeof x==="string"?"'"+x+"'":x).join(", ")+"]";
+function tracer(root,P,done){
+ let ps={s:null,v:{}};
+ const T=P.steps.map(st=>{const s=st.s!==undefined?st.s:ps.s,v=Object.assign({},ps.v,st.v||{});ps={s,v};return Object.assign({},st,{s,v})});
+ root.innerHTML=`<div class="grid c2"><div><h3>${P.title}</h3><div class="code trc" role="region" aria-label="Kode Python">${P.code.map((c,i)=>`<div class="ln" data-l="${i+1}"><span class="no">${i+1}</span><span>${esc(c)||" "}</span></div>`).join("")}</div></div>
+ <div><h3>Keadaan program</h3><div class="stk"></div><div class="chips"></div><b>Output</b><div class="con" aria-live="polite"></div><div class="msg" role="status" aria-live="polite" style="margin-top:10px"></div><div class="pred" hidden></div>
+ <div class="row" style="margin-top:10px"><button class="btn" data-a="back">◀ Mundur</button><button class="btn b" data-a="next">Maju ▶</button><button class="btn" data-a="rst">Ulang</button><span class="n" data-a="pos"></span></div></div></div>`;
+ const q=s=>root.querySelector(s),L=root.querySelectorAll(".ln"),box=q(".trc");
+ let k=0,fin=false,run=new Set();const cnt=new Set();
+ function render(){const t=T[k];
+  L.forEach(x=>x.classList.toggle("cur",+x.dataset.l===t.l));
+  const cur=q(".ln.cur");if(cur){const y=cur.offsetTop;if(y<box.scrollTop||y>box.scrollTop+box.clientHeight-30)box.scrollTop=y-60}
+  const sk=q(".stk");sk.innerHTML="";
+  if(t.s===null)sk.innerHTML='<div class="sl">stack belum dibuat</div>';
+  else{const n=Math.max(P.cap||0,t.s.length,1);for(let i=0;i<n;i++){const d=document.createElement("div"),v=t.s[i];d.className="sl"+(v!==undefined?" f":"")+(v!==undefined&&i===t.s.length-1?" t":"");d.textContent=v!==undefined?v:"kosong";sk.appendChild(d)}}
+  const ch=[];if(t.s!==null)ch.push(P.nm+" = "+repr(t.s),"ukuran = "+t.s.length,"TOP = "+(t.s.length?t.s[t.s.length-1]:"–"));
+  Object.entries(t.v).forEach(([a,b])=>ch.push(a+" = "+b));
+  q(".chips").innerHTML=ch.map(c=>"<span>"+esc(c)+"</span>").join("");
+  const out=T.slice(0,k+1).filter(x=>x.o!==undefined).map(x=>x.o);
+  q(".con").textContent=out.length?out.join("\n"):"(belum ada output)";
+  q(".msg").textContent=(t.l?"Baris "+t.l+": ":"")+t.n;
+  q("[data-a=pos]").textContent="Langkah "+k+" dari "+(T.length-1);
+  q("[data-a=back]").disabled=k===0;q("[data-a=next]").disabled=k===T.length-1;
+  if(k===T.length-1&&!fin){fin=true;done()}}
+ function ask(t){const a=T[t].ask,p=q(".pred");p.hidden=false;p.className="pred";q("[data-a=next]").disabled=true;q("[data-a=back]").disabled=true;
+  p.innerHTML="<b>Tebak dulu:</b> "+esc(a.q)+'<div class="row" style="margin-top:8px">'+a.o.map((o,j)=>`<button class="btn" data-j="${j}">${esc(o)}</button>`).join("")+"</div>";
+  p.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{const ok=+b.dataset.j===a.a;run.add(t);if(ok&&!cnt.has(t)){cnt.add(t);predOk++;chk()}
+   p.className="pred fb "+(ok?"ok":"bad");p.innerHTML=ok?"<b>Tebakanmu benar!</b>":"<b>Belum tepat.</b> Jawabannya: <b>"+esc(a.o[a.a])+"</b>";k=t;render()})}
+ q("[data-a=next]").onclick=()=>{q(".pred").hidden=true;const t=k+1;if(t>=T.length)return;if(T[t].ask&&!run.has(t)){ask(t);return}k=t;render()};
+ q("[data-a=back]").onclick=()=>{q(".pred").hidden=true;if(k>0){k--;render()}};
+ q("[data-a=rst]").onclick=()=>{q(".pred").hidden=true;run=new Set();k=0;render()};
+ render()}
+const A={title:"Program A",nm:"stack",cap:0,code:['stack = []','stack.append("A")','stack.append("B")','stack.append("C")','print(stack[-1])','x = stack.pop()','print(x)','print(len(stack))','print(stack)'],
+steps:[{l:0,s:null,n:"Tekan Maju untuk menjalankan baris 1."},
+{l:1,s:[],n:"List kosong dibuat. List inilah yang dipakai sebagai stack."},
+{l:2,s:["A"],n:"append() = PUSH. \"A\" masuk dan menjadi TOP."},
+{l:3,s:["A","B"],n:"PUSH \"B\". TOP berpindah ke B."},
+{l:4,s:["A","B","C"],n:"PUSH \"C\". Elemen terakhir list selalu menjadi TOP."},
+{l:5,o:"C",ask:{q:"Apa yang dicetak oleh print(stack[-1])?",o:["A","C","['A', 'B', 'C']"],a:1},n:"stack[-1] = PEEK: melihat TOP tanpa menghapus. Isi stack tetap 3 elemen."},
+{l:6,s:["A","B"],v:{x:"'C'"},n:"pop() = POP. C diambil dari TOP lalu disimpan di variabel x."},
+{l:7,o:"C",n:"Mencetak isi x, yaitu C."},
+{l:8,o:"2",ask:{q:"Berapa nilai len(stack) sekarang?",o:["3","2","1"],a:1},n:"len() = ukuran stack. Tersisa A dan B."},
+{l:9,o:"['A', 'B']",n:"Program selesai. Yang terakhir masuk (C) keluar lebih dulu: LIFO."}]};
+const B={title:"Program B",nm:"s.data",cap:2,code:['class Stack:','    def __init__(self, kapasitas):','        self.data = []','        self.kapasitas = kapasitas','    def is_empty(self):','        return len(self.data) == 0','    def is_full(self):','        return len(self.data) == self.kapasitas','    def push(self, x):','        if self.is_full():','            print("Overflow")','        else:','            self.data.append(x)','    def pop(self):','        if self.is_empty():','            print("Underflow")','            return None','        return self.data.pop()','','s = Stack(2)','s.push(5)','s.push(8)','s.push(3)','print(s.pop())','print(s.pop())','print(s.pop())'],
+steps:[{l:0,s:null,n:"Baris 1–18 hanya mendefinisikan kelas. Tekan Maju untuk mulai dari baris 20."},
+{l:20,n:"Membuat objek s = Stack(2), lalu Python masuk ke __init__."},
+{l:3,s:[],n:"self.data = [] → list kosong untuk menyimpan elemen."},
+{l:4,v:{kapasitas:2},n:"Kapasitas disimpan: maksimal 2 elemen."},
+{l:21,n:"Memanggil s.push(5)."},
+{l:10,n:"Cek is_full(): 0 == 2 → False, jadi lanjut ke else."},
+{l:13,s:[5],n:"5 di-append dan menjadi TOP."},
+{l:22,n:"Memanggil s.push(8)."},
+{l:10,n:"Cek is_full(): 1 == 2 → False."},
+{l:13,s:[5,8],n:"8 masuk. Stack sekarang penuh (2 dari 2)."},
+{l:23,n:"Memanggil s.push(3)."},
+{l:10,n:"Cek is_full(): 2 == 2 → True."},
+{l:11,o:"Overflow",ask:{q:"Isi [5, 8] dengan kapasitas 2. Apa yang terjadi saat push(3)?",o:["3 masuk ke TOP","Mencetak Overflow","Mencetak Underflow"],a:1},n:"Overflow! Angka 3 ditolak, isi tetap [5, 8]."},
+{l:24,n:"print(s.pop()) → pop() dijalankan dulu."},
+{l:15,n:"Cek is_empty(): 2 == 0 → False."},
+{l:18,s:[5],o:"8",ask:{q:"Nilai apa yang dikeluarkan pop() pertama?",o:["5","8","3"],a:1},n:"self.data.pop() mengambil TOP = 8, lalu 8 dicetak."},
+{l:25,n:"Pop kedua."},
+{l:15,n:"Cek is_empty(): 1 == 0 → False."},
+{l:18,s:[],o:"5",n:"5 keluar. Stack sekarang kosong."},
+{l:26,n:"Pop ketiga."},
+{l:15,n:"Cek is_empty(): 0 == 0 → True."},
+{l:16,o:"Underflow",ask:{q:"Stack sudah kosong. Apa yang dicetak pop() ketiga?",o:["5","Overflow","Underflow"],a:2},n:"Underflow! Tidak ada elemen yang bisa diambil."},
+{l:17,o:"None",n:"pop() mengembalikan None, sehingga print mencetak None. Tanpa pengecekan ini, Python akan berhenti dengan galat IndexError."}]};
+Shell.tabs($("#tb").parentNode);
+tracer($("#pa"),A,()=>{fl.a=1;chk()});tracer($("#pb"),B,()=>{fl.b=1;chk()});chk();
+const Q=[{t:"Pada stack berbasis list Python, operasi PUSH ditulis ...",o:["<code>stack.append(x)</code>","<code>stack.insert(0, x)</code>","<code>stack.pop(0)</code>","<code>stack.remove(x)</code>"],a:0,h:"Lihat baris 2–4 Program A.",e:"append() menambah elemen di akhir list, yaitu di TOP."},
+{t:"Jika <code>stack = [4, 7, 1]</code>, maka <code>print(stack[-1])</code> menampilkan ...",o:["4","7","1","Galat"],a:2,h:"Indeks -1 berarti elemen terakhir.",e:"stack[-1] adalah PEEK: melihat TOP (1) tanpa menghapusnya."},
+{t:"Telusuri: <code>stack = []</code>, <code>stack.append(3)</code>, <code>stack.append(6)</code>, <code>stack.pop()</code>, <code>stack.append(9)</code>, lalu <code>print(stack)</code>. Outputnya ...",o:["[3, 9]","[6, 9]","[3, 6, 9]","[9, 3]"],a:0,h:"pop() mengeluarkan elemen yang terakhir masuk.",e:"6 keluar lebih dulu, lalu 9 masuk di atas 3."},
+{t:"Jika <code>stack = []</code> lalu <code>stack.pop()</code> dijalankan tanpa pengecekan, yang terjadi adalah ...",o:["Galat IndexError (underflow)","Mengembalikan 0","Stack berisi None","Tidak terjadi apa-apa"],a:0,h:"Ingat mengapa Program B memeriksa is_empty() dulu.",e:"Python menolak pop dari list kosong dengan IndexError. Karena itu Program B memeriksa is_empty() sebelum pop()."}];
+Shell.quiz($("#qz"),3,Q,ok=>{Shell.badge($("#lc"),{name:"Lencana Penulis Kode Stack",ic:"🐍",text:"Kamu sudah bisa menelusuri program stack Python baris per baris dan mengenali penanganan overflow serta underflow.",note:ok?"Misi 4 (Pecahkan Persoalan) kini terbuka di Peta Misi.":"Lencana tersimpan sebagai pratinjau. Selesaikan Misi 2 agar Misi 3 tercatat selesai.",btn:ok?[["beranda.html#peta","Kembali ke Peta Misi"],["misi4.html","Lanjutkan ke Misi 4","y"]]:[["beranda.html#peta","Kembali ke Peta Misi","y"]],again:true});$("#again").onclick=()=>go(0);go(3)});
+</script></body></html>

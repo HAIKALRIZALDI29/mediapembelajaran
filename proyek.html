@@ -1,0 +1,24 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ruang Proyek – Misi Penjaga Tumpukan</title><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/shell.css"></head><body>
+<div id="content"><div class="hero"><span class="tag">Project Based Learning</span><h2>Bangun Aplikasi Sederhana Berbasis Stack</h2><p>Setelah memahami cara kerja Stack, gunakan untuk menyelesaikan masalah nyata melalui program Python sederhana yang dikerjakan berkelompok.</p></div>
+<div class="grid c2"><div class="card"><h3>Langkah Kerja</h3><ol><li>Identifikasi masalah yang bisa diselesaikan dengan Stack.</li><li>Tentukan rancangan penyelesaian.</li><li>Buat program Python berbasis Stack.</li><li>Lakukan pengujian.</li><li>Buat infografis cara kerja program.</li><li>Presentasikan hasilnya.</li></ol></div>
+<div class="card"><h3>Peran Kelompok</h3><p><b>Analis</b> — mengidentifikasi masalah dan kebutuhan.<br><b>Programmer</b> — menulis kode Python.<br><b>Tester</b> — menguji program dan memeriksa hasil.<br><b>Desainer</b> — menyusun infografis dan visualisasi.</p><a class="btn" href="index.html">Latihan di simulator →</a></div></div>
+<div class="card"><h3>LKPD 2</h3><p class="n">Isian tersimpan otomatis di browser ini. Program dikerjakan di editor Python masing-masing.</p><div class="grid c2" id="fm"></div><div class="row" style="margin-top:12px"><button class="btn b" id="sv">Simpan</button><button class="btn" id="dl">Unduh .txt</button><button class="btn" id="pr">Cetak / PDF</button><span id="st" role="status" class="n"></span></div></div>
+<div class="card"><h3>Kasus Pengujian Wajib</h3><div id="ck"></div></div>
+<div class="card"><h3>Rubrik Penilaian (untuk guru)</h3><div style="overflow:auto"><table class="t"><tr><th>Aspek</th><th>4 Sangat baik</th><th>3 Baik</th><th>2 Cukup</th><th>1 Perlu bimbingan</th></tr>
+<tr><td>Ketepatan konsep Stack</td><td>LIFO, TOP, overflow, underflow benar dan dijelaskan</td><td>Benar, penjelasan kurang lengkap</td><td>Sebagian benar</td><td>Banyak keliru</td></tr>
+<tr><td>Ketepatan algoritma</td><td>Langkah runtut dan efisien</td><td>Runtut dengan sedikit celah</td><td>Ada langkah tidak logis</td><td>Tidak runtut</td></tr>
+<tr><td>Implementasi kode Python</td><td>Berjalan benar dan rapi</td><td>Berjalan dengan kekurangan kecil</td><td>Berjalan sebagian</td><td>Tidak berjalan</td></tr>
+<tr><td>Pengujian program</td><td>Normal, kosong, penuh diuji dan dicatat</td><td>Dua kondisi diuji</td><td>Satu kondisi diuji</td><td>Tidak ada pengujian</td></tr>
+<tr><td>Infografis dan presentasi</td><td>Jelas, menarik, menjelaskan cara kerja</td><td>Jelas, kurang menjelaskan</td><td>Kurang jelas</td><td>Tidak sesuai</td></tr></table></div><p class="n">Skor maksimal 20 (5 aspek × 4).</p></div></div>
+<script src="js/shell.js"></script><script>
+Shell.init({page:"proyek",title:"Ruang Proyek",sub:"Project Based Learning — bangun program berbasis Stack"});
+const $=Shell.$,F=["Nama kelompok","Judul proyek","Rumusan masalah","Tujuan program","Rancangan algoritma","Implementasi kode (ringkasan)","Hasil pengujian","Kesimpulan"],K=["Normal: operasi berjalan sesuai harapan","Kosong: pop/peek pada stack kosong menimbulkan underflow","Penuh: push pada stack penuh menimbulkan overflow (bila memakai kapasitas)"];
+let D={};try{D=JSON.parse(localStorage.getItem("mpt-lkpd")||"{}")}catch(e){}
+$("#fm").innerHTML=F.map((f,i)=>'<label><b>'+f+'</b>'+(i<2?'<input type="text" data-k="f'+i+'">':'<textarea rows="3" data-k="f'+i+'"></textarea>')+'</label>').join("");
+$("#ck").innerHTML=K.map((k,i)=>'<label style="display:flex;gap:10px;min-height:44px;align-items:center"><input type="checkbox" data-k="c'+i+'" style="width:22px;height:22px">'+k+'</label>').join("");
+document.querySelectorAll("[data-k]").forEach(e=>{const v=D[e.dataset.k];if(e.type==="checkbox")e.checked=!!v;else if(v)e.value=v;
+ e.oninput=e.onchange=()=>{D[e.dataset.k]=e.type==="checkbox"?e.checked:e.value;try{localStorage.setItem("mpt-lkpd",JSON.stringify(D))}catch(x){}$("#st").textContent="Tersimpan otomatis."}});
+$("#sv").onclick=()=>{try{localStorage.setItem("mpt-lkpd",JSON.stringify(D));Shell.toast("LKPD 2 tersimpan di browser ini.")}catch(e){Shell.toast("Penyimpanan tidak tersedia.")}};
+$("#dl").onclick=()=>{const t="LKPD 2 — Ruang Proyek\n\n"+F.map((f,i)=>f+":\n"+(D["f"+i]||"-")).join("\n\n")+"\n\nKasus uji:\n"+K.map((k,i)=>(D["c"+i]?"[x] ":"[ ] ")+k).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download="LKPD2-Ruang-Proyek.txt";a.click();URL.revokeObjectURL(a.href)};
+$("#pr").onclick=()=>print();
+</script></body></html>

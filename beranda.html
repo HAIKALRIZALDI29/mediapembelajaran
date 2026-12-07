@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misi Penjaga Tumpukan – Beranda</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1B4D;--blue:#1F78F0;--yel:#FFC22E;--teal:#17B79A;--ink:#12204A;--mut:#5b6b8f;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);background:linear-gradient(135deg,#E6EDFB,#EEF3FD 55%,#E3EBFB)}
+a{color:inherit;text-decoration:none}svg{display:block}
+.app{display:grid;grid-template-columns:224px 1fr;min-height:100vh}
+.sb{background:linear-gradient(180deg,#0A1840,#0E2B69);color:#fff;padding:28px 16px 22px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{text-align:center;margin-bottom:34px}.logo b{display:block;font-size:22px;margin-top:6px}.logo small{font-size:11px;color:#cfe0ff}
+.nv{display:flex;gap:12px;align-items:center;font-size:14.5px;white-space:nowrap;padding:13px 14px;border-radius:14px;color:#dbe6ff;margin-bottom:8px;min-height:44px}
+.nv svg{width:24px;height:24px;flex:none}.nv.on{background:var(--blue);color:#fff;font-weight:700}button.nv{background:none;border:0;width:100%;cursor:pointer;font-family:inherit;text-align:left;opacity:.75}
+.bot{margin-top:auto;text-align:center}
+.say{position:relative;background:#fff;color:var(--ink);border-radius:16px;padding:8px 12px;font-size:14px;font-weight:700;width:130px;margin:0 0 -4px 14px;text-align:left}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 22px;border-radius:99px;font-weight:700;border:0;cursor:pointer;font:inherit;font-weight:700}
+.y{background:var(--yel);color:#12204A;box-shadow:0 4px 0 #d99a00}
+main{padding:20px 22px 30px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:8px}
+h1{margin:0;font-size:30px;line-height:1.2}.top p{margin:2px 0 0;font-size:17px}
+.me{display:flex;align-items:center;gap:12px;background:#fff;border-radius:99px;padding:14px 22px 14px 14px;box-shadow:0 6px 22px #1f3a8a1f;min-width:250px}
+.av{width:56px;height:56px;border-radius:50%;background:#cfe0ff;display:grid;place-items:center;overflow:hidden}
+.me b{display:block}.me small{color:var(--mut);font-weight:700}
+.r1{display:grid;grid-template-columns:1049fr 341fr;gap:20px;margin-bottom:20px}
+.hero{position:relative;overflow:hidden;border-radius:26px;min-height:304px;color:#fff;padding:24px 30px;background:radial-gradient(circle at 75% 40%,#1b5fd6,#0c2a7a 55%,#071a52)}
+.hero:before{content:"";position:absolute;inset:0;opacity:.18;background:repeating-linear-gradient(0deg,#6fa8ff 0 1px,transparent 1px 38px),repeating-linear-gradient(90deg,#6fa8ff 0 1px,transparent 1px 38px)}
+.hero>*{position:relative}
+.tag{display:inline-block;background:var(--yel);color:#12204A;font-weight:700;border-radius:99px;padding:6px 22px;font-size:20px}
+.hero h2{margin:12px 0 8px;font-size:46px;line-height:1.05;font-style:italic;font-weight:700;max-width:520px}.hero h2 em{color:var(--yel)}
+.hero p{max-width:470px;margin:0 0 18px;font-size:17px}
+.hero svg{position:absolute;right:20px;bottom:-6px;width:46%;max-width:470px;height:auto}
+.card{background:var(--card);border-radius:22px;box-shadow:0 6px 22px #1f3a8a1a;border:1px solid #dbe5fb}
+.pg{padding:18px 22px;display:flex;flex-direction:column}
+.pg h3,.ft h3{display:flex;gap:10px;align-items:center;margin:0 0 14px;font-size:19px}
+.pgb{display:flex;align-items:center;gap:20px}.ring{position:relative;width:132px;height:132px;flex:none}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:30px}
+.bar{height:8px;border-radius:9px;background:#e1e8f8;margin:12px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);border-radius:9px}
+.r2{display:grid;grid-template-columns:1147fr 246fr;gap:17px;margin-bottom:20px}
+.map{overflow:hidden;display:flex;flex-direction:column}.map h3{margin:0;padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:20px}
+.sc{position:relative;flex:1;min-height:272px}.sc>svg{position:absolute;inset:0;width:100%;height:100%}
+.nd{position:absolute;transform:translateX(-50%);width:clamp(112px,18%,150px);text-align:center;font-weight:700;line-height:1.2}
+.nd .pl{display:inline-block;color:#fff;font-size:13px;border-radius:9px;padding:2px 14px;margin-bottom:-8px;position:relative;z-index:1}
+.nd .bb{background:#f3f4f8;border:2px solid #fff;border-radius:46px 46px 46px 46px;padding:18px 10px 10px;box-shadow:0 6px 16px #1f3a8a26}
+.nd .bb svg{width:46px;height:40px;margin:6px auto 0}
+.nd.done .pl{background:#F59A23}.nd.done .bb{background:#FFF1D2;border-color:#F8C25A}
+.nd.cur .pl{background:#1F78F0}.nd.cur .bb{background:#DCEBFF;border-color:#fff}
+.nd.lock .pl{background:#9aa3b5}.nd .st{width:36px;height:36px;border-radius:50%;margin:-6px auto 0;display:grid;place-items:center;position:relative;color:#fff}
+.nd.done .st{background:var(--teal)}.nd.cur .st{background:var(--yel);box-shadow:0 0 0 6px #ffc22e55}.nd.lock .st{background:#9aa3b5}
+.nd a{display:block}.nd.lock{opacity:.92}
+.ft{padding:16px}.ft div.it{display:flex;gap:12px;margin-bottom:14px}.ft .ic{width:40px;height:40px;border-radius:50%;background:#e1ecff;display:grid;place-items:center;flex:none}
+.ft b{display:block;font-size:15px}.ft small{color:var(--mut);font-size:13px;line-height:1.25;display:block}
+.r3{display:grid;grid-template-columns:478fr 452fr 443fr;gap:19px}
+.bc{padding:20px 22px;position:relative;overflow:hidden;min-height:180px}.bc h3{margin:0 0 8px;display:flex;gap:10px;align-items:center;font-size:19px}
+.bc p{margin:0 0 14px;max-width:62%;font-size:15px}.bc>svg{position:absolute;right:16px;bottom:14px;width:118px;height:auto}
+.b1{background:#fff;border:1px solid #bcd3ff;color:#1F78F0;font-size:15px;padding:6px 18px}.b2{background:#12307f;color:#fff;box-shadow:0 4px 0 #0a1d55}.b3{background:#6B5CE7;color:#fff;box-shadow:0 4px 0 #4b3fc0}
+.bc.t{background:linear-gradient(135deg,#fff,#FFF3E1)}.bc.p{background:linear-gradient(135deg,#fff,#ECE9FF)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#12204A;color:#fff;padding:12px 20px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw}
+#toast.on{opacity:1}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (max-width:1100px){.app{grid-template-columns:1fr}.sb{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px;gap:4px}.logo{margin:0 12px 0 0;text-align:left}.logo b{display:inline;font-size:18px}.logo small,.bot{display:none}.nv{margin:0;padding:8px 12px}
+ .sb nav{display:flex;flex-wrap:wrap;gap:4px;width:100%}.r1,.r2,.r3{grid-template-columns:1fr}.hero svg{position:static;width:100%;max-width:320px;margin:0 auto}.hero h2{font-size:34px}.top{flex-direction:column}.bc p{max-width:100%}.bc>svg{display:none}}
+@media (max-width:700px){.sc{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:16px;background:linear-gradient(#DDEFE0,#EBDDB6)}.sc>svg{display:none}.nd{position:static;transform:none;width:auto}.sb nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.nv{white-space:normal;font-size:13px;gap:8px;padding:8px 10px;min-width:0}.nv span{display:inline;white-space:normal}.me{min-width:0;width:100%}}
+[data-theme=dark]{--ink:#e6ecff;--mut:#a9b7d9;--card:#16224a;color-scheme:dark}
+[data-theme=dark] body{background:linear-gradient(135deg,#0a1230,#0d1838 55%,#0a1330)}
+[data-theme=dark] .card{border-color:#2a3a6e}[data-theme=dark] .me{background:#16224a}
+[data-theme=dark] .say,[data-theme=dark] .nd{color:#12204A}
+[data-theme=dark] .bc.t{background:linear-gradient(135deg,#16224a,#3a2c14)}[data-theme=dark] .bc.p{background:linear-gradient(135deg,#16224a,#2a2456)}
+[data-theme=dark] .b1{background:#1c2b5a;color:#8fbcff;border-color:#4d8ff5}[data-theme=dark] .ft .ic{background:#1c2b5a}
+[data-theme=dark] .bar{background:#2a3a6e}[data-theme=dark] #toast{background:#2b3f7e}
+[data-theme=dark] .sc{background:linear-gradient(135deg,#111b40,#1a2d58)}
+[data-theme=dark] #sc>svg #g stop:first-child{stop-color:#172747}[data-theme=dark] #sc>svg #g stop:last-child{stop-color:#202d4c}
+[data-theme=dark] #sc>svg ellipse{opacity:.22}[data-theme=dark] #sc>svg path[stroke="#fff"]{stroke:#7892bf}[data-theme=dark] #sc>svg use{opacity:.6}
+[data-theme=dark] .map h3{color:var(--ink)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="home" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></symbol>
+<symbol id="tg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></g></symbol>
+<symbol id="cd" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol>
+<symbol id="fo" viewBox="0 0 24 24"><path fill="currentColor" d="M2 5h8l2 2h10v12H2z"/></symbol>
+<symbol id="tr" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3h12v4a6 6 0 0 1-5 5.9V16h4v2H7v-2h4v-3.1A6 6 0 0 1 6 7zM3 4h3v3a3 3 0 0 1-3-3zm18 0a3 3 0 0 1-3 3V4z"/></symbol>
+<symbol id="bk" viewBox="0 0 24 24"><path fill="currentColor" d="M3 4h8a2 2 0 0 1 1 .3A2 2 0 0 1 13 4h8v15h-8a2 2 0 0 0-1 .5 2 2 0 0 0-1-.5H3z"/></symbol>
+<symbol id="lk" viewBox="0 0 24 24"><path fill="currentColor" d="M7 10V8a5 5 0 0 1 10 0v2h2v11H5V10zm2 0h6V8a3 3 0 0 0-6 0z"/></symbol>
+<symbol id="ck" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="st" viewBox="0 0 24 24"><path fill="#FFC22E" d="m12 2 3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z"/></symbol>
+</defs></svg>
+<div class="app">
+<aside class="sb" aria-label="Menu utama">
+ <div class="logo"><svg width="86" height="62" viewBox="0 0 86 62" style="margin:auto"><path fill="#4FA3FF" d="M43 2 82 18 43 34 4 18z"/><path fill="#2B7CF0" d="M4 28l39 16 39-16v8L43 52 4 36z"/><path fill="#1B5FD0" d="M4 42l39 16 39-16v8L43 66 4 50z" transform="translate(0,-6)"/></svg><b>Penjaga Tumpukan</b><small>Belajar • Coba • Naik Level</small></div>
+ <nav>
+  <a class="nv on" href="beranda.html" aria-current="page"><svg><use href="#home"/></svg><span>Beranda</span></a>
+  <a class="nv" href="#peta" data-lock="m"><svg><use href="#tg"/></svg><span>Misi Pembelajaran</span></a>
+  <a class="nv" href="index.html"><svg><use href="#cd"/></svg><span>Simulasi Stack</span></a>
+  <a class="nv" href="proyek.html"><svg><use href="#fo"/></svg><span>Ruang Proyek</span></a>
+  <a class="nv" href="final.html" data-lock="f"><svg><use href="#tr"/></svg><span>Tantangan Akhir</span></a>
+  <a class="nv" href="panduan.html"><svg><use href="#bk"/></svg><span>Panduan</span></a>
+  <button class="nv" id="th" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg><span>Mode gelap</span></button>
+  <button class="nv" id="rs" type="button" aria-label="Reset progres"><svg><use href="#lk"/></svg><span>Reset progres</span></button>
+ </nav>
+ <div class="bot">
+  <div class="say">Siap menjadi Master Stack?</div>
+  <svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Robot pendamping" style="margin:auto"><path d="M82 34l8-12M92 40l12-4M88 28l4-14" stroke="#FFC22E" stroke-width="4" stroke-linecap="round"/><circle cx="82" cy="46" r="10" fill="#FFD84D"/><rect x="26" y="30" width="56" height="44" rx="20" fill="#fff"/><rect x="33" y="38" width="42" height="28" rx="13" fill="#0B1B4D"/><circle cx="47" cy="52" r="4" fill="#5ee3ff"/><circle cx="62" cy="52" r="4" fill="#5ee3ff"/><path d="M50 60q5 4 10 0" stroke="#5ee3ff" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="34" y="78" width="40" height="30" rx="14" fill="#fff"/><circle cx="54" cy="93" r="7" fill="#2B7CF0"/><rect x="16" y="46" width="10" height="16" rx="5" fill="#4FA3FF"/><rect x="82" y="50" width="10" height="16" rx="5" fill="#4FA3FF"/></svg>
+  <a class="btn y" href="#peta" data-start style="margin-top:6px">Ayo Mulai! →</a>
+ </div>
+</aside>
+<main>
+ <header class="top">
+  <div><h1>Halo, Pengembang Muda! 👋</h1><p>Mari jelajahi dunia Struktur Data melalui petualangan seru bersama Misi Penjaga Tumpukan!</p></div>
+  <div class="me"><div class="av"><svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="22" r="11" fill="#f2c9a5"/><path d="M16 20q0-12 12-12t12 12q-6-6-12-5t-12 5z" fill="#1c2340"/><path d="M6 56q2-20 22-20t22 20z" fill="#2B7CF0"/></svg></div><div><b id="nm">Pengembang Muda</b><small><svg width="16" height="16" style="display:inline;vertical-align:-2px"><use href="#st"/></svg> <span id="pt">0</span> Poin</small></div><svg width="18" height="18" viewBox="0 0 24 24" style="margin-left:auto"><path fill="none" stroke="#12204A" stroke-width="3" d="m5 9 7 7 7-7"/></svg></div>
+ </header>
+ <section class="r1">
+  <div class="hero">
+   <span class="tag">Selamat Datang di</span>
+   <h2>Misi Struktur Data : <em>Stack!</em></h2>
+   <p>Pahami konsep, selesaikan misi, dan taklukkan tantangan sebagai pengembang aplikasi muda!</p>
+   <a class="btn y" href="#peta" data-start>Mulai Petualangan →</a>
+   <svg viewBox="0 0 440 300" aria-hidden="true">
+    <path d="M220 296 410 232 220 168 30 232z" fill="#0b3a9c" stroke="#5fd0ff" stroke-width="5" opacity=".9"/><path d="M220 284 380 232 220 180 60 232z" fill="none" stroke="#9be4ff" stroke-width="2" opacity=".8"/>
+    <path d="M220 160 340 200 220 240 100 200z" fill="#5AA8FF"/><path d="M100 200 220 240v36L100 236z" fill="#2B6FE0"/><path d="M220 240 340 200v36L220 276z" fill="#1B4FB8"/>
+    <path d="M220 131 308 160 220 189 132 160z" fill="#7DBBFF"/><path d="M132 160 220 189v40L132 200z" fill="#2F78EA"/><path d="M220 189 308 160v40L220 229z" fill="#1D56C4"/>
+    <path d="M220 96 282 116 220 136 158 116z" fill="#9AD0FF"/><path d="M158 116 220 136v44L158 160z" fill="#3A86F5"/><path d="M220 136 282 116v44L220 180z" fill="#2262D2"/>
+    <g fill="#fff" font-weight="700" font-family="Atkinson Hyperlegible,sans-serif"><text x="170" y="86" font-size="22" transform="skewY(18)">PUSH</text><text x="156" y="146" font-size="26" transform="skewY(18)">POP</text></g>
+    <path d="M360 70 392 82 360 94 328 82z" fill="#5AB4FF"/><path d="M328 82 360 94v22l-32-12z" fill="#2B7CF0"/><path d="M60 128 82 136 60 144 38 136z" fill="#5AB4FF"/><path d="M38 136 60 144v16l-22-8z" fill="#2B7CF0"/>
+    <text x="108" y="64" font-size="46" fill="#5fd0ff" font-weight="700" font-family="monospace">&lt;/&gt;</text><text x="372" y="168" font-size="26" fill="#5fd0ff" font-family="monospace">&lt;/&gt;</text>
+   </svg>
+  </div>
+  <aside class="card pg" aria-label="Progres belajar">
+   <h3><svg width="30" height="30" viewBox="0 0 30 30"><path fill="#1F78F0" d="M3 26V15h6v11zM12 26V6h6v20zM21 26V11h6v15z"/></svg>Progres Belajar</h3>
+   <div class="pgb"><div class="ring"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="#e5ecf9" stroke-width="12"/><circle id="rg" cx="66" cy="66" r="56" fill="none" stroke="#17B79A" stroke-width="12" stroke-linecap="round" stroke-dasharray="352" stroke-dashoffset="352" transform="rotate(-90 66 66)"/></svg><b id="pc">0%</b></div>
+   <div style="flex:1"><b style="font-size:22px" id="lv">Level 1</b><div id="ln" style="color:var(--mut)">Pemula Stack</div><div class="bar"><i id="pb" style="width:0"></i></div><small style="color:var(--mut);font-weight:700" id="px">0 / 280 poin</small></div></div>
+  </aside>
+ </section>
+ <section class="r2" id="peta">
+  <div class="card map"><h3><svg width="34" height="34"><use href="#tg"/></svg>Peta Misi Pembelajaran</h3>
+   <div class="sc" id="sc">
+    <svg viewBox="0 0 1147 272" preserveAspectRatio="none" aria-hidden="true">
+     <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDEFE0"/><stop offset="1" stop-color="#EBDDB6"/></linearGradient><g id="tree"><rect x="-3" y="0" width="6" height="14" fill="#8a6a3b"/><circle cx="0" cy="-8" r="15" fill="#4FA85A"/><circle cx="-8" cy="-2" r="10" fill="#3F9650"/></g></defs>
+     <rect width="1147" height="272" fill="url(#g)"/><ellipse cx="250" cy="80" rx="260" ry="50" fill="#C9E3C2"/><ellipse cx="760" cy="70" rx="300" ry="56" fill="#BFDDB8"/><ellipse cx="620" cy="276" rx="640" ry="62" fill="#E6D3A0"/>
+     <path d="M20 225C150 190 210 255 350 220S520 170 650 225 850 195 960 220 1060 170 1110 150" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="14 12" stroke-linecap="round"/>
+     <use href="#tree" x="30" y="86"/><use href="#tree" x="110" y="215"/><use href="#tree" x="465" y="110"/><use href="#tree" x="545" y="225"/><use href="#tree" x="735" y="104"/><use href="#tree" x="1000" y="126"/><use href="#tree" x="690" y="246"/>
+     <g transform="translate(945 42)"><rect x="40" y="54" width="130" height="64" fill="#E9EEF8"/><rect x="40" y="54" width="130" height="14" fill="#E4573D"/><path d="M30 54l75-30 75 30z" fill="#C84B31"/><rect x="92" y="80" width="26" height="38" fill="#7A8FBF"/><g fill="#6FA8E8"><rect x="52" y="76" width="16" height="16"/><rect x="142" y="76" width="16" height="16"/></g><path d="M105 24V0l22 6-22 6" fill="#E4573D" stroke="#7a3b2c"/></g>
+    </svg>
+   </div></div>
+  <aside class="card ft"><h3><svg width="28" height="28"><use href="#st"/></svg>Fitur Unggulan</h3>
+   <div class="it"><span class="ic"><svg width="22" height="22"><use href="#cd"/></svg></span><div><b>Simulasi Interaktif</b><small>Coba push, pop, dan peek langsung</small></div></div>
+   <div class="it"><span class="ic"><svg width="22" height="22"><use href="#tr"/></svg></span><div><b>Gamifikasi</b><small>Kumpulkan poin & lencana</small></div></div>
+   <div class="it"><span class="ic"><svg width="22" height="22"><use href="#tg"/></svg></span><div><b>Penelusur Kode</b><small>Telusuri kode Python per baris</small></div></div></aside>
+ </section>
+ <section class="r3">
+  <article class="card bc"><h3><svg width="30" height="30" style="color:#1F78F0"><use href="#bk"/></svg>Konsep Utama</h3><p><b>Stack</b> adalah struktur data dengan prinsip <b>LIFO (Last In First Out)</b>, di mana elemen terakhir yang masuk akan menjadi yang pertama keluar.</p><a class="btn b1" href="misi1.html">Pelajari Lebih Lanjut →</a>
+   <svg viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="60" cy="108" rx="54" ry="18" fill="#1F78F0"/><path d="M6 76v32a54 18 0 0 0 108 0V76z" fill="#2B7CF0"/><ellipse cx="60" cy="76" rx="54" ry="18" fill="#5AB4FF"/><path d="M6 44v32a54 18 0 0 0 108 0V44z" fill="#2B7CF0"/><ellipse cx="60" cy="44" rx="54" ry="18" fill="#7DC4FF"/><ellipse cx="60" cy="42" rx="34" ry="10" fill="#fff"/></svg></article>
+  <article class="card bc t"><h3><svg width="30" height="30" style="color:#F59A23"><use href="#tr"/></svg>Ruang Tantangan</h3><p>Uji pemahamanmu melalui berbagai tantangan menarik!</p><a class="btn b2" href="final.html" data-lock="f">Mulai Tantangan →</a>
+   <svg viewBox="0 0 120 130" aria-hidden="true"><path d="M30 14h60v30a30 30 0 0 1-60 0z" fill="#FFC22E"/><path d="M30 20H12v8a18 18 0 0 0 20 17zM90 20h18v8a18 18 0 0 1-20 17z" fill="none" stroke="#F59A23" stroke-width="6"/><rect x="52" y="72" width="16" height="22" fill="#F59A23"/><rect x="34" y="94" width="52" height="14" rx="3" fill="#FFC22E"/><rect x="26" y="108" width="68" height="14" rx="3" fill="#4B3FC0"/></svg></article>
+  <article class="card bc p"><h3><svg width="30" height="30" style="color:#6B5CE7"><use href="#fo"/></svg>Ruang Proyek</h3><p>Kembangkan solusimu sendiri dengan memanfaatkan konsep Stack.</p><a class="btn b3" href="proyek.html">Buka Ruang Proyek →</a>
+   <svg viewBox="0 0 120 100" aria-hidden="true"><rect x="22" y="6" width="76" height="52" rx="5" fill="#2B3F9E"/><rect x="27" y="11" width="66" height="42" fill="#3E6FE8"/><text x="36" y="42" font-size="24" fill="#fff" font-family="monospace" font-weight="700">&lt;/&gt;</text><path d="M6 62h108l-10 24H16z" fill="#9FB4E8"/></svg></article>
+ </section>
+</main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=s=>document.querySelector(s);
+const M=[{t:"Kenali LIFO",i:'<path fill="#E4573D" d="M4 28h32v6H4z"/><path fill="#3E6FE8" d="M7 21h28v6H7z"/><path fill="#17B79A" d="M5 14h30v6H5z"/>'},
+{t:"Simulator Tumpukan",i:'<rect x="4" y="4" width="34" height="28" rx="6" fill="#1F4FC4"/><path d="m14 12-6 8 6 8M28 12l6 8-6 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'},
+{t:"Telusuri Kode Python",i:'<rect x="6" y="4" width="30" height="32" rx="4" fill="#5b6b8f"/><g fill="#fff"><rect x="11" y="10" width="20" height="3"/><rect x="11" y="17" width="14" height="3"/><rect x="11" y="24" width="18" height="3"/></g>'},
+{t:"Pecahkan Persoalan",i:'<rect x="8" y="6" width="26" height="18" rx="2" fill="#2B3F9E"/><path d="M2 28h38l-4 8H6z" fill="#7d8fc9"/>'}];
+const POS=[13,35,56,77],Y=[50,20,50,20];
+let S={done:[],q:{},pts:0,name:"Pengembang Muda"};
+try{Object.assign(S,JSON.parse(localStorage.getItem("mpt-app")||"{}"))}catch(e){}
+if(/[?&]demo/.test(location.search)){S={done:[1],q:{"1":[0,1,2,3]},pts:40,name:"Haikal Rizaldi"};try{localStorage.setItem("mpt-app",JSON.stringify(S))}catch(e){}}
+S.q=S.q||{};S.pts=10*Object.values(S.q).reduce((a,v)=>a+v.length,0);
+const cur=()=>{for(let n=1;n<=4;n++)if(!S.done.includes(n))return n;return 5};
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),2600)}
+function draw(){
+ const c=cur(),n=S.done.length,pc=Math.round(n/4*100),L=["Pemula Stack","Pengamat LIFO","Pelacak Tumpukan","Penulis Kode Stack","Penjaga Tumpukan"];
+ $("#nm").textContent=S.name;$("#pt").textContent=S.pts;$("#pc").textContent=pc+"%";$("#rg").style.strokeDashoffset=352*(1-pc/100);
+ $("#lv").textContent="Level "+(n+1);$("#ln").textContent=L[Math.min(n,4)];$("#pb").style.width=Math.min(100,S.pts/280*100)+"%";$("#px").textContent=S.pts+" / 280 poin";
+ $("#sc").insertAdjacentHTML("beforeend",M.map((m,k)=>{const s=S.done.includes(k+1)?"done":(k+1===c?"cur":"lock");
+  const ic=s==="done"?"ck":s==="lock"?"lk":null;
+  return `<div class="nd ${s}" style="left:${POS[k]}%;top:${Y[k]}px"><a href="${s==="lock"?"#":["misi1.html","index.html","misi3.html","misi4.html"][k]}" data-n="${k+1}" data-s="${s}" aria-label="Misi ${k+1}: ${m.t}, ${s==="done"?"selesai":s==="cur"?"sedang dikerjakan":"terkunci"}"><span class="pl">Misi ${k+1}</span><div class="bb"><span>${m.t}</span><svg viewBox="0 0 42 40" aria-hidden="true">${m.i}</svg></div><span class="st">${ic?`<svg width="20" height="20"><use href="#${ic}"/></svg>`:""}</span></a></div>`}).join(""));
+}
+draw();
+addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
+$("#rs").onclick=()=>{if(confirm("Hapus semua progres belajar di perangkat ini?")){try{localStorage.removeItem("mpt-app");localStorage.removeItem("mpt-lkpd")}catch(e){}location.href="beranda.html"}};
+document.addEventListener("click",e=>{
+ const a=e.target.closest("a");if(!a)return;
+ if(a.dataset.n){const k=+a.dataset.n;if(a.dataset.s==="lock"){e.preventDefault();toast("Selesaikan Misi "+(k-1)+" dulu untuk membuka misi ini.")}return}
+ if(a.dataset.lock==="f"){if(S.done.length<4){e.preventDefault();toast("Tantangan Akhir terbuka setelah Misi 1–4 selesai.")}}
+ else if(a.dataset.t){e.preventDefault();toast(a.dataset.t)}
+ else if(a.dataset.lock==="m"||a.hasAttribute("data-start")){e.preventDefault();$("#peta").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+});
+const th=$("#th");let dk=false;try{dk=localStorage.getItem("mpt-theme")==="dark"}catch(e){}
+function setTh(){document.documentElement.dataset.theme=dk?"dark":"light";th.lastChild.textContent=dk?"Mode terang":"Mode gelap";th.setAttribute("aria-pressed",String(dk));th.setAttribute("aria-label",dk?"Aktifkan mode terang":"Aktifkan mode gelap")}
+th.onclick=()=>{dk=!dk;try{localStorage.setItem("mpt-theme",dk?"dark":"light")}catch(e){}setTh()};setTh();
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Misi 2: Simulator Tumpukan – Misi Penjaga Tumpukan</title><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/shell.css"></head><body>
+<div id="content">
+<div class="steps" id="steps" aria-hidden="true"></div>
+<section class="stp"><div class="hero"><span class="tag">Tugas dari Studio Aplikasi</span><h2>Mengapa Undo Membatalkan yang Salah?</h2><p>Pada aplikasi catatan, tombol Ctrl+Z membatalkan ketikan paling <i>awal</i>, bukan yang paling <i>akhir</i>. Sebelum memperbaikinya, pahami cara kerja <b>tumpukan (stack)</b> dengan mencobanya langsung.</p></div>
+<div class="card"><b>Setelah misi ini, kamu dapat:</b><ol><li>menjalankan operasi <i>push</i>, <i>pop</i>, dan <i>peek</i>;</li><li>menelusuri isi stack dan posisi <i>TOP</i> setelah rangkaian operasi;</li><li>menjelaskan kapan terjadi <i>overflow</i> dan <i>underflow</i>.</li></ol><small class="n">Perkiraan waktu ±15 menit. Boleh diulang tanpa pengurangan poin.</small></div>
+<div class="card" id="pv" style="display:none;border-left:5px solid #F59A23"><b>Mode pratinjau.</b> Misi 1 belum selesai di Peta Misi. Kamu boleh mencoba, tetapi Misi 2 baru dinyatakan selesai setelah Misi 1 selesai.</div>
+<button class="btn y" data-go="1">Mulai Misi →</button></section>
+<section class="stp"><div class="grid c2">
+ <div class="card"><h3>Isi stack (dasar → TOP)</h3><div class="stk" id="stk" role="img" aria-label="Tampilan isi stack"></div><div class="chips" id="chips"></div></div>
+ <div class="card"><div class="row"><label for="cap"><b>Kapasitas</b></label><select id="cap" class="s"><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select><label for="val"><b>Nilai</b></label><input type="text" id="val" class="s" maxlength="3" value="5" autocomplete="off"></div>
+ <div class="row" style="margin-top:10px"><button class="btn b" id="bpush">PUSH</button><button class="btn" id="bpop">POP</button><button class="btn" id="bpeek">PEEK</button><button class="btn" id="brst">Kosongkan</button></div>
+ <div class="msg" id="msg" role="status" aria-live="polite" style="margin-top:10px">Isi nilai, lalu tekan PUSH.</div><ol id="log" aria-label="Riwayat operasi" class="n"></ol></div></div>
+<div class="card"><h3>Eksplorasi LKPD</h3><ol class="n" style="font-size:16px"><li>Kapasitas 3; PUSH 5, 8, 2. Berapa ukuran, TOP, dan isFull?</li><li>PUSH 9. Apa yang terjadi pada isi stack?</li><li>POP satu kali. Siapa yang keluar dan siapa TOP berikutnya?</li><li>PEEK, lalu POP sampai kosong dan satu kali lagi. Apa beda PEEK dan POP?</li></ol><b>Misi kecil (tercentang otomatis)</b><ul id="chk" style="list-style:none;padding:0;margin:6px 0"><li data-k="full">○ Isi stack sampai penuh (isFull = True)</li><li data-k="over">○ PUSH pada stack penuh (overflow)</li><li data-k="under">○ POP pada stack kosong (underflow)</li><li data-k="peek">○ Gunakan PEEK dan amati isi tidak berubah</li></ul></div>
+<div class="row"><button class="btn" data-go="0">Sebelumnya</button><button class="btn y" data-go="2">Lanjut ke tantangan →</button></div></section>
+<section class="stp"><h2>Tantangan Misi 2</h2><p>Jawab minimal 3 dari 4 soal dengan benar. Gunakan simulator kapan saja.</p><div id="qz"></div>
+<div class="card" style="margin-top:14px"><label for="ref"><b>Refleksi:</b> dengan kata-katamu sendiri, mengapa yang keluar lebih dulu selalu elemen yang terakhir masuk?</label><textarea id="ref" rows="3" placeholder="Jawaban ini tidak dinilai otomatis dan dibahas bersama guru."></textarea></div>
+<div class="row" style="margin-top:12px"><button class="btn" data-go="1">Kembali ke simulator</button></div></section>
+<section class="stp" id="lc"></section>
+</div>
+<script src="js/shell.js"></script>
+<script>
+Shell.init({page:"peta",title:"Misi 2: Simulator Tumpukan",sub:"Coba PUSH, POP, dan PEEK; amati overflow dan underflow"});
+const $=Shell.$,go=Shell.steps(),S=Shell.S;
+if(!S.done.includes(1))$("#pv").style.display="block";
+const st={cap:3,items:[],log:[],fl:{full:0,over:0,under:0,peek:0}};
+function msg(t,c){const m=$("#msg");m.textContent=t;m.className="msg "+(c||"")}
+function logIt(t){st.log.unshift(t);st.log=st.log.slice(0,8);$("#log").innerHTML=st.log.map(x=>"<li>"+x+"</li>").join("")}
+function draw(){const s=$("#stk");s.innerHTML="";
+ for(let i=0;i<st.cap;i++){const d=document.createElement("div"),v=st.items[i];d.className="sl"+(v!==undefined?" f":"")+(v!==undefined&&i===st.items.length-1?" t":"");d.textContent=v!==undefined?v:"kosong";s.appendChild(d)}
+ const n=st.items.length;if(n===st.cap)st.fl.full=1;
+ $("#chips").innerHTML=`<span>Kapasitas: ${st.cap}</span><span>Ukuran: ${n}</span><span>TOP: ${n?st.items[n-1]:"–"}</span><span>isEmpty: ${n===0?"True":"False"}</span><span>isFull: ${n===st.cap?"True":"False"}</span>`;
+ document.querySelectorAll("#chk li").forEach(li=>{const k=st.fl[li.dataset.k];li.textContent=(k?"✔ ":"○ ")+li.textContent.slice(2);li.style.color=k?"#1d8a4a":""})}
+function push(v){v=String(v).trim();
+ if(!v){msg("Isi nilai elemen dulu.","bad");return {ok:false}}
+ if(st.items.length>=st.cap){st.fl.over=1;msg("Overflow: Stack sudah penuh. Elemen tidak dapat ditambahkan.","bad");logIt("PUSH("+v+") → overflow");draw();return {ok:false,err:"overflow"}}
+ st.items.push(v);msg("PUSH("+v+") berhasil. TOP sekarang "+v+".","ok");logIt("PUSH("+v+")");draw();return {ok:true}}
+function pop(){
+ if(!st.items.length){st.fl.under=1;msg("Underflow: Stack kosong. Tidak ada elemen yang dapat diambil.","bad");logIt("POP() → underflow");draw();return {ok:false,err:"underflow"}}
+ const v=st.items.pop();msg("POP() mengeluarkan "+v+" (elemen yang terakhir masuk).","ok");logIt("POP() → "+v);draw();return {ok:true,v}}
+function peek(){
+ if(!st.items.length){st.fl.under=1;msg("Underflow: Stack kosong, tidak ada TOP untuk dilihat.","bad");logIt("PEEK() → underflow");draw();return {ok:false,err:"underflow"}}
+ const v=st.items[st.items.length-1];st.fl.peek=1;msg("PEEK() melihat TOP = "+v+". Isi stack tidak berubah.","ok");logIt("PEEK() → "+v);draw();return {ok:true,v}}
+function reset(cap,note){st.items=[];st.log=[];st.fl={full:0,over:0,under:0,peek:0};if(cap)st.cap=cap;$("#log").innerHTML="";msg(note||"Stack dikosongkan. Kapasitas "+st.cap+".");draw()}
+$("#bpush").onclick=()=>{push($("#val").value);$("#val").select()};$("#bpop").onclick=pop;$("#bpeek").onclick=peek;$("#brst").onclick=()=>reset();
+$("#cap").onchange=e=>reset(+e.target.value,"Kapasitas diubah menjadi "+e.target.value+". Stack dikosongkan.");
+$("#val").onkeydown=e=>{if(e.key==="Enter")$("#bpush").click()};
+const Q=[{t:"Stack kosong berkapasitas 5. Operasi: push(A), push(B), push(C), pop(). Elemen apa yang keluar?",o:["A","B","C","Tidak ada (underflow)"],a:2,h:"Elemen yang paling akhir masuk berada di TOP.",e:"C keluar karena paling akhir masuk (LIFO). Isi stack tinggal A, B."},
+{t:"Isi stack sekarang A, B (TOP = B). Operasi peek() dijalankan. Apa yang terjadi?",o:["B terlihat dan dihapus","B terlihat, isi stack tetap A, B","A terlihat","Terjadi underflow"],a:1,h:"peek hanya melihat, tidak mengambil.",e:"peek() melihat elemen TOP tanpa menghapusnya."},
+{t:"Stack berkapasitas 4: push(7), push(3), pop(), push(9), push(1). Berapa ukuran stack dan siapa TOP?",o:["Ukuran 3, TOP 1","Ukuran 4, TOP 1","Ukuran 3, TOP 9","Ukuran 2, TOP 9"],a:0,h:"Telusuri satu per satu; pop() mengeluarkan 3.",e:"Isi akhir 7, 9, 1: ukuran 3 dan TOP = 1 (belum penuh karena kapasitas 4)."},
+{t:"Stack berkapasitas 3 sudah berisi 5, 8, 2. Lalu dilakukan push(9). Apa yang terjadi?",o:["Overflow: 9 ditolak, isi tetap 5, 8, 2","Underflow: 5 dihapus","9 masuk dan elemen terbawah dihapus","9 masuk dan kapasitas bertambah"],a:0,h:"Bandingkan ukuran stack dengan kapasitasnya.",e:"Stack penuh, sehingga push menimbulkan overflow dan elemen baru ditolak."}];
+Shell.quiz($("#qz"),2,Q,ok=>{Shell.badge($("#lc"),{name:"Lencana Pelacak Tumpukan",ic:"⇅",text:"Kamu sudah bisa menelusuri push, pop, dan peek, serta mengenali overflow dan underflow.",note:ok?"Misi 3 (Telusuri Kode Python) kini terbuka di Peta Misi.":"Lencana tersimpan sebagai pratinjau. Selesaikan Misi 1 agar Misi 2 tercatat selesai.",btn:ok?[["beranda.html#peta","Kembali ke Peta Misi"],["misi3.html","Lanjutkan ke Misi 3","y"]]:[["beranda.html#peta","Kembali ke Peta Misi","y"]],again:true});$("#again").onclick=()=>{reset(3);$("#cap").value="3";go(0)};go(3)});
+window.T={st,push,pop,peek,reset,go};
+reset(3,"Isi nilai, lalu tekan PUSH.");
+</script></body></html>

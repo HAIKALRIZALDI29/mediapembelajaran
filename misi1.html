@@ -1,0 +1,46 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Misi 1: Kenali LIFO – Misi Penjaga Tumpukan</title><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/shell.css"></head><body>
+<div id="content">
+<div class="steps" id="steps" aria-hidden="true"></div>
+<section class="stp"><div class="hero"><span class="tag">Cerita pemantik</span><h2>Mengapa Ctrl+Z Membatalkan yang Terakhir?</h2><p>Bayangkan kamu mengedit dokumen dan melakukan beberapa perubahan berurutan. Saat menekan Ctrl+Z, perubahan <b>terakhir</b> dibatalkan lebih dulu. Mengapa begitu?</p></div>
+<div class="card"><b>Tujuan misi:</b> memahami pengertian stack, prinsip LIFO, komponen stack, dan perbedaannya dengan queue.<br><small class="n">Perkiraan waktu ±10 menit. Boleh diulang tanpa pengurangan poin.</small></div>
+<button class="btn y" data-go="1">Mulai Belajar →</button></section>
+<section class="stp"><div class="card"><div class="tabs" role="tablist" id="tb"><button role="tab">Stack — LIFO</button><button role="tab">Queue — FIFO</button></div>
+<div class="tp"><h3>Last In, First Out</h3><p>Elemen yang <b>terakhir masuk</b> menjadi yang <b>pertama keluar</b>, seperti tumpukan piring. Coba sendiri:</p><div class="row"><button class="btn b" id="ps">PUSH</button><button class="btn" id="po">POP</button><button class="btn" id="pr">Ulang</button></div><div class="stk" id="sk" style="margin-top:10px"></div><div class="msg" id="sm" style="margin-top:8px">Tekan PUSH tiga kali, lalu POP.</div></div>
+<div class="tp"><h3>First In, First Out</h3><p>Elemen yang <b>pertama masuk</b> menjadi yang <b>pertama keluar</b>, seperti antrean loket. Coba sendiri:</p><div class="row"><button class="btn b" id="qi">Masuk antrean</button><button class="btn" id="qo">Layani (keluar depan)</button><button class="btn" id="qr">Ulang</button></div><div id="qk" style="display:flex;gap:6px;min-height:56px;padding:10px;background:#EEF3FD;border-radius:14px;margin-top:10px;overflow:auto"></div><div class="msg" id="qm" style="margin-top:8px">Yang paling depan dilayani lebih dulu.</div></div></div>
+<div class="card"><h3>Komponen Stack</h3><div class="grid c3"><div><b>Elemen</b><br>data yang disimpan.</div><div><b>TOP</b><br>posisi elemen paling atas.</div><div><b>Kapasitas</b><br>jumlah maksimum elemen yang dapat ditampung.</div></div></div>
+<div class="row"><button class="btn" data-go="0">Sebelumnya</button><button class="btn y" data-go="2">Kartu skenario →</button></div></section>
+<section class="stp"><div class="card"><div class="n" id="cn"></div><h3 id="ct"></h3><p id="cd"></p><div class="row"><button class="btn" data-v="S">Stack (LIFO)</button><button class="btn" data-v="Q">Queue (FIFO)</button></div><div class="row" style="margin-top:10px"><button class="btn b" id="cc" disabled>Cek jawaban</button><button class="btn y" id="cx" style="display:none">Kartu berikutnya →</button></div><div id="cf" role="status" aria-live="polite"></div></div></section>
+<section class="stp"><h2>Tantangan Misi 1</h2><p>Jawab minimal 3 dari 4 soal dengan benar. Setiap jawaban benar +10 poin.</p><div id="qz"></div></section>
+<section class="stp" id="lc"></section>
+</div>
+<script src="js/shell.js"></script>
+<script>
+Shell.init({page:"peta",title:"Misi 1: Kenali LIFO",sub:"Pahami Stack, LIFO, dan bedanya dengan Queue"});
+const go=Shell.steps(),$=Shell.$;Shell.tabs($("#tb").parentNode);
+let sk=[];const L="ABCDE",dr=()=>{$("#sk").innerHTML=sk.map((v,i)=>'<div class="sl f'+(i===sk.length-1?' t':'')+'">'+v+'</div>').join("")};
+$("#ps").onclick=()=>{if(sk.length>=5){$("#sm").textContent="Stack penuh (maks. 5) — ini disebut overflow.";return}sk.push(L[sk.length]);$("#sm").textContent="PUSH "+sk[sk.length-1]+": elemen masuk dari atas.";dr()};
+$("#po").onclick=()=>{if(!sk.length){$("#sm").textContent="Stack kosong — tidak ada yang bisa diambil.";return}$("#sm").textContent="POP: "+sk.pop()+" keluar lebih dulu karena paling akhir masuk (LIFO).";dr()};
+$("#pr").onclick=()=>{sk=[];$("#sm").textContent="Stack dikosongkan.";dr()};dr();
+let qk=[],qn=0;const dq=()=>{$("#qk").innerHTML=qk.map(v=>'<div class="sl f" style="width:52px;flex:none">'+v+'</div>').join("")};
+$("#qi").onclick=()=>{qk.push(++qn);$("#qm").textContent="Orang "+qn+" masuk dari belakang antrean.";dq()};
+$("#qo").onclick=()=>{if(!qk.length){$("#qm").textContent="Antrean kosong.";return}$("#qm").textContent="Orang "+qk.shift()+" dilayani lebih dulu karena paling awal datang (FIFO).";dq()};
+$("#qr").onclick=()=>{qk=[];qn=0;$("#qm").textContent="Antrean dikosongkan.";dq()};dq();
+const C=[["Tumpukan piring","Piring dicuci lalu ditumpuk. Saat dipakai, kamu mengambil piring dari bagian atas tumpukan.","S","Piring yang terakhir ditumpuk justru diambil lebih dulu: LIFO."],
+["Fitur Undo","Kamu menekan Ctrl+Z berkali-kali di editor teks.","S","Perubahan terakhir dibatalkan lebih dulu: LIFO."],
+["Antrean pencetakan","Tiga dokumen dikirim ke printer. Printer mengerjakan sesuai urutan kiriman.","Q","Dokumen yang pertama dikirim dicetak pertama: FIFO."],
+["Tombol kembali di browser","Kamu membuka halaman A, B, lalu C, kemudian menekan tombol kembali.","S","Kembali ke halaman yang terakhir dibuka lebih dulu (B): LIFO."],
+["Antrean pelayanan","Pengunjung mengambil nomor dan dipanggil sesuai urutan datang.","Q","Yang datang lebih dulu dilayani lebih dulu: FIFO."],
+["Kardus bertumpuk","Barang disusun naik. Untuk mengambil barang, kamu hanya bisa dari tumpukan paling atas.","S","Barang yang paling akhir disusun diambil pertama: LIFO."],
+["Riwayat tindakan di editor","Editor menyimpan riwayat tindakan, dan yang dibatalkan adalah tindakan paling baru.","S","Tindakan paling baru berada di TOP riwayat: LIFO."],
+["Antrean pekerjaan","Server memproses pekerjaan berdasarkan urutan kedatangan.","Q","Pekerjaan yang masuk pertama diproses pertama: FIFO."]];
+let ci=0,pick=null;const V=document.querySelectorAll("[data-v]");
+const rc=()=>{pick=null;$("#cn").textContent="Kartu "+(ci+1)+" dari 8";$("#ct").textContent=C[ci][0];$("#cd").textContent=C[ci][1];$("#cf").innerHTML="";$("#cf").className="";$("#cc").disabled=true;$("#cx").style.display="none";V.forEach(b=>{b.className="btn";b.disabled=false})};
+V.forEach(b=>b.onclick=()=>{pick=b.dataset.v;V.forEach(x=>x.className="btn"+(x===b?" b":""));$("#cc").disabled=false});
+$("#cc").onclick=()=>{const ok=pick===C[ci][2],f=$("#cf");f.className="fb "+(ok?"ok":"bad");f.innerHTML=(ok?"<b>Benar!</b> ":"<b>Belum tepat.</b> Jawaban: "+(C[ci][2]==="S"?"Stack (LIFO)":"Queue (FIFO)")+". ")+C[ci][3];$("#cc").disabled=true;V.forEach(b=>b.disabled=true);const x=$("#cx");x.style.display="";x.textContent=ci<7?"Kartu berikutnya →":"Lanjut ke tantangan →"};
+$("#cx").onclick=()=>{if(ci<7){ci++;rc()}else go(3)};rc();
+const Q=[{t:"Prinsip kerja stack adalah ...",o:["FIFO","LIFO","Acak","Terurut"],a:1,h:"Ingat tumpukan piring.",e:"Stack memakai LIFO: terakhir masuk, pertama keluar."},
+{t:"Bagian stack yang menunjuk elemen paling atas disebut ...",o:["Kapasitas","Elemen","TOP","Dasar"],a:2,h:"Penanda berwarna oranye pada simulasi.",e:"TOP menunjuk elemen paling atas."},
+{t:"Piring A, B, C ditumpuk berurutan (C terakhir). Piring yang diambil pertama adalah ...",o:["A","B","C","Sembarang"],a:2,h:"Siapa yang terakhir ditumpuk?",e:"C berada di TOP sehingga keluar lebih dulu."},
+{t:"Perbedaan stack dan queue yang benar adalah ...",o:["Keduanya mengeluarkan elemen pertama yang masuk","Stack mengeluarkan elemen terakhir masuk, queue mengeluarkan elemen pertama masuk","Queue mengeluarkan elemen terakhir masuk, stack elemen pertama masuk","Keduanya sama persis"],a:1,h:"Bandingkan LIFO dengan FIFO.",e:"Stack = LIFO, queue = FIFO."}];
+Shell.quiz($("#qz"),1,Q,ok=>{Shell.badge($("#lc"),{name:"Lencana Pengamat LIFO",ic:"👁",text:"Kamu sudah memahami prinsip LIFO dan bisa membedakan stack dari queue.",note:"Misi 2 kini terbuka di Peta Misi.",btn:[["beranda.html#peta","Kembali ke Peta Misi"],["index.html","Lanjutkan ke Misi 2","y"]],again:true});$("#again").onclick=()=>{ci=0;rc();go(0)};go(4)});
+</script></body></html>

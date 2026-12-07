@@ -1,0 +1,64 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tantangan Akhir – Misi Penjaga Tumpukan</title><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/shell.css"><style>@page{size:A4 landscape;margin:12mm}</style></head><body>
+<div id="content">
+<div class="steps" id="steps" aria-hidden="true"></div>
+<section class="stp" id="in"></section>
+<section class="stp"><div id="qa" class="q"></div><div class="row"><button class="btn y" id="sub">Kumpulkan jawaban</button><span id="cnt" class="n" role="status" aria-live="polite"></span></div></section>
+<section class="stp" id="res"></section>
+<section class="stp"><div id="ct"></div><div class="row noprint" style="justify-content:center"><button class="btn b" id="prt">Cetak / Simpan PDF</button><button class="btn" id="bk">Kembali</button></div></section>
+</div>
+<script src="js/shell.js"></script>
+<script>
+Shell.init({page:"final",title:"Tantangan Akhir",sub:"12 soal campuran • nilai minimal 70 untuk sertifikat"});
+const $=Shell.$,go=Shell.steps(),S=Shell.S,esc=Shell.esc;
+const PRE=/[?&]pratinjau/.test(location.search),OPEN=S.done.length>=4||PRE,MIN=70;
+const MS=["Kenali LIFO","Simulator Tumpukan","Telusuri Kode Python","Pecahkan Persoalan"];
+const Q=[{t:"Prinsip kerja stack adalah ...",o:["Elemen pertama masuk, pertama keluar (FIFO)","Elemen terakhir masuk, pertama keluar (LIFO)","Elemen terkecil keluar lebih dulu","Elemen keluar secara acak"],a:1,e:"Stack memakai LIFO: Last In, First Out."},
+{t:"Situasi berikut yang paling tepat dimodelkan dengan stack adalah ...",o:["Antrean pembelian tiket","Antrean dokumen di printer","Riwayat Undo pada editor teks","Antrean pasien di klinik"],a:2,e:"Undo membatalkan tindakan terakhir lebih dulu (LIFO); tiga pilihan lainnya adalah antrean (FIFO)."},
+{t:"Penanda yang menunjuk elemen paling atas pada stack disebut ...",o:["TOP","Kapasitas","Dasar","Indeks 0"],a:0,e:"TOP menunjuk elemen paling atas, yang akan keluar lebih dulu."},
+{t:"Stack kosong berkapasitas 4. Operasi: push(1), push(2), push(3), pop(), push(4), lalu peek(). Nilai yang dilihat peek() adalah ...",o:["1","2","3","4"],a:3,e:"Isi akhirnya 1, 2, 4 sehingga TOP = 4. peek() hanya melihatnya."},
+{t:"Perbedaan peek() dan pop() yang benar adalah ...",o:["peek() melihat TOP tanpa menghapus, pop() mengambil dan menghapus TOP","peek() menghapus TOP, pop() hanya melihat","Keduanya menghapus elemen terbawah","Keduanya menambah elemen baru"],a:0,e:"peek() tidak mengubah isi stack, sedangkan pop() mengeluarkan TOP."},
+{t:"Overflow terjadi ketika ...",o:["pop() dijalankan pada stack kosong","push() dijalankan pada stack yang sudah penuh","peek() dijalankan pada stack berisi satu elemen","stack dikosongkan"],a:1,e:"Overflow berarti elemen baru tidak muat karena ukuran sudah sama dengan kapasitas."},
+{t:"Stack berisi 6, 2 (TOP = 2). Operasi pop(), pop(), pop() dijalankan. Apa yang terjadi pada pop() ketiga?",o:["Mengeluarkan 6","Mengeluarkan 2 lagi","Underflow karena stack sudah kosong","Overflow karena stack penuh"],a:2,e:"Dua pop pertama mengeluarkan 2 lalu 6; pop ketiga terjadi pada stack kosong sehingga underflow."},
+{t:"Perhatikan kode berikut.<pre class='code'>s = []\ns.append(1)\ns.append(2)\ns.append(3)\ns.pop()\nprint(len(s))</pre>Output program adalah ...",o:["1","2","3","[1, 2]"],a:1,e:"Tiga elemen masuk dan satu keluar, sehingga len(s) = 2."},
+{t:"Kondisi Python yang tepat untuk fungsi is_empty() pada stack berbasis list <code>data</code> adalah ...",o:["len(data) == 0","len(data) == kapasitas","data[-1] == 0","data.pop() == None"],a:0,e:"Stack kosong berarti panjang list 0. Kondisi len(data) == kapasitas dipakai untuk is_full()."},
+{t:"Kata \"STACK\" dibalik dengan cara mem-push semua huruf lalu mem-pop semuanya. Hasilnya ...",o:["STACK","KCATS","SKCAT","ACKST"],a:1,e:"K masuk terakhir sehingga keluar pertama: KCATS."},
+{t:"Ekspresi yang kurungnya TIDAK seimbang adalah ...",o:["( a + b ) * [ c ]","{ [ ( ) ] }","( [ ) ]","( ( x ) )"],a:2,e:"Pada ( [ ) ], saat bertemu ')' TOP-nya '[' sehingga tidak cocok."},
+{t:"Aplikasi catatan memakai <code>riwayat.pop(0)</code> untuk Undo sehingga yang dibatalkan ketikan paling awal. Perbaikan yang tepat adalah ...",o:["Mengganti dengan riwayat.pop() agar yang dibatalkan TOP (tindakan terakhir)","Mengganti dengan riwayat.append(0)","Mengosongkan riwayat setiap kali Undo","Menambah kapasitas riwayat"],a:0,e:"pop(0) mengambil elemen pertama (cara kerja queue). Undo membutuhkan LIFO, yaitu pop()."}];
+let ord=[],oo=[],who="",last=null;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function intro(){
+ if(!OPEN){$("#in").innerHTML=`<div class="card"><h2>🔒 Tantangan Akhir masih terkunci</h2><p>Selesaikan Misi 1–4 terlebih dahulu.</p><ul style="list-style:none;padding:0">${MS.map((m,i)=>`<li style="min-height:32px">${S.done.includes(i+1)?"✔":"○"} Misi ${i+1}: ${m}</li>`).join("")}</ul><a class="btn y" href="beranda.html#peta">Ke Peta Misi</a></div>`;return}
+ const b=S.final&&!PRE?S.final.best:null;
+ $("#in").innerHTML=`<div class="hero"><span class="tag">Ujian Penjaga Tumpukan</span><h2>Tantangan Akhir</h2><p>Buktikan kemampuanmu dari Misi 1 sampai Misi 4. Raih nilai minimal 70 untuk mendapatkan sertifikat <b>Penjaga Tumpukan</b>.</p></div>
+ <div class="card"><h3>Aturan</h3><ul><li>Ada 12 soal pilihan ganda yang mencakup konsep, simulasi, kode Python, dan pemecahan masalah.</li><li>Jawaban baru diperiksa setelah semua soal dikumpulkan.</li><li>Nilai = jumlah benar ÷ 12 × 100. Untuk lulus, nilai minimal 70 (9 soal benar).</li><li>Boleh mengulang; urutan soal dan pilihan akan diacak, dan nilai tertinggi yang disimpan. Setiap soal memberi +10 poin saat pertama kali dijawab benar.</li></ul>
+ ${PRE?'<p class="fb bad">Mode pratinjau guru: nilai dan poin tidak disimpan.</p>':""}
+ <label for="nm"><b>Nama untuk sertifikat</b></label><input type="text" id="nm" maxlength="40" autocomplete="name">
+ ${b!=null?`<p>Nilai terbaikmu: <b>${b}</b></p>`:""}
+ <div class="row" style="margin-top:12px"><button class="btn y" id="go1">Mulai Tantangan →</button>${b>=MIN?'<button class="btn" id="gc">Lihat sertifikat</button>':""}</div></div>`;
+ $("#nm").value=who||(S.name&&S.name!=="Pengembang Muda"?S.name:"");
+ $("#go1").onclick=start;$("#gc")&&($("#gc").onclick=cert)}
+function start(){const n=$("#nm").value.trim();if(!n){Shell.toast("Tulis namamu dulu untuk sertifikat.");$("#nm").focus();return}
+ who=n;if(!PRE){S.name=n;Shell.save()}
+ ord=shuf(Q.map((_,i)=>i));oo=ord.map(i=>shuf(Q[i].o.map((_,j)=>j)));
+ $("#qa").innerHTML=ord.map((i,k)=>`<fieldset id="fs${k}"><legend>Soal ${k+1} dari 12</legend><div style="margin-bottom:6px">${Q[i].t}</div>${oo[k].map(j=>`<label><input type="radio" name="f${i}" value="${j}">${esc(Q[i].o[j])}</label>`).join("")}</fieldset>`).join("");
+ count();go(1)}
+function count(){$("#cnt").textContent=ord.filter(i=>$(`input[name="f${i}"]:checked`)).length+" dari 12 terjawab"}
+$("#qa").onchange=count;
+$("#sub").onclick=()=>{const ans=ord.map(i=>{const c=$(`input[name="f${i}"]:checked`);return c?+c.value:-1}),miss=ans.indexOf(-1);
+ if(miss>=0){Shell.toast("Masih ada "+ans.filter(x=>x<0).length+" soal yang belum dijawab.");$("#fs"+miss).scrollIntoView({block:"center"});return}
+ const right=ord.map((i,k)=>ans[k]===Q[i].a),c=right.filter(Boolean).length,nilai=Math.round(c/Q.length*100),now=new Date().toISOString();let gain=0;
+ if(!PRE){const m=S.q[5]||(S.q[5]=[]);ord.forEach((i,k)=>{if(right[k]&&!m.includes(i)){m.push(i);gain++}});
+  if(!S.final||nilai>=S.final.best)S.final={best:nilai,date:now,name:who};Shell.save();$("#pt").textContent=Shell.pts()}
+ last={best:nilai,date:now,name:who};
+ const pass=nilai>=MIN,best=PRE?nilai:S.final.best;
+ $("#res").innerHTML=`<div class="card" style="text-align:center"><h2>${pass?"Selamat, kamu lulus!":"Nilaimu belum mencapai 70"}</h2><div class="score ${pass?"":"bad"}">${nilai}</div><p>${c} dari 12 soal benar${PRE?"":` • +${gain*10} poin baru`}${best>nilai?` • nilai terbaikmu ${best}`:""}</p><p class="n">${pass?"Sertifikatmu siap dicetak.":"Pelajari pembahasan di bawah, lalu coba lagi. Urutan soal akan diacak ulang."}</p>
+ <div class="row" style="justify-content:center">${best>=MIN?'<button class="btn y" id="toc">Lihat sertifikat</button>':""}<button class="btn" id="re">Ulangi tantangan</button><a class="btn" href="beranda.html#peta">Kembali ke Peta Misi</a></div></div>
+ <div class="card"><h3>Pembahasan</h3>${ord.map((i,k)=>`<div class="fb ${right[k]?"ok":"bad"}" style="margin-bottom:10px"><b>Soal ${k+1} ${right[k]?"✔ benar":"✘ salah"}</b><div>${Q[i].t}</div>${right[k]?"":`Jawabanmu: ${esc(Q[i].o[ans[k]])}<br>`}Kunci: <b>${esc(Q[i].o[Q[i].a])}</b><br><small>${Q[i].e}</small></div>`).join("")}</div>`;
+ $("#toc")&&($("#toc").onclick=cert);$("#re").onclick=()=>{intro();go(0)};go(2)};
+function cert(){const f=PRE?last:S.final;if(!f)return;
+ const d=new Date(f.date).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+ $("#ct").innerHTML=`<div class="cert"><div class="cb" aria-hidden="true">⇅</div><div class="ck">MISI PENJAGA TUMPUKAN</div><h2>SERTIFIKAT</h2><p>diberikan kepada</p><div class="nm"></div><p>yang telah menyelesaikan Misi 1–4 dan Tantangan Akhir materi Struktur Data <b>Stack</b> dengan nilai</p><div class="sc2">${f.best}</div><p>sehingga berhak menyandang gelar <b>Penjaga Tumpukan</b>.</p><div class="cf"><div>Total poin<br><b>${Shell.pts()}</b></div><div>Tanggal<br><b>${d}</b></div><div>Guru Pendamping<br><span class="sig"></span></div></div>${PRE?'<div class="wm" aria-hidden="true">PRATINJAU</div>':""}</div>`;
+ $("#ct .nm").textContent=f.name||S.name;go(3)}
+$("#prt").onclick=()=>print();$("#bk").onclick=()=>{intro();go(last?2:0)};
+intro();
+</script></body></html>
